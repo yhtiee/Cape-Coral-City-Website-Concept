@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Colors sampled from the club badge. shadcn/ui reads the same variables. */
+:root {
+  --paper: #ffffff;
+  --water: #e6edf1;
+  --ink: #0d0c0b;
+  --canal: #31556c;
+  --canal-deep: #264457;
+  --ivory: #f3ede9;
+  --gold: #dfac69;
+  --gold-deep: #cf9b57;
+  --gold-text: #845e2b;
+  --edge: #7a858c;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--gold);
+  --primary-foreground: var(--ink);
+  --secondary: var(--water);
+  --secondary-foreground: var(--ink);
+  --muted: var(--water);
+  --muted-foreground: #4b555b;
+  --accent: var(--water);
+  --accent-foreground: var(--ink);
+  --destructive: #9f2f1d;
+  --border: #d3dbe0;
+  --input: var(--edge);
+  --ring: var(--canal);
+  --radius: 4px;
+  --top: 4.5rem; /* the header */
+
+  --flow: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-water: var(--water);
+  --color-ink: var(--ink);
+  --color-canal: var(--canal);
+  --color-canal-deep: var(--canal-deep);
+  --color-ivory: var(--ivory);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-text: var(--gold-text);
+  --color-edge: var(--edge);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --font-sans: var(--font-text), var(--font-text-ext), system-ui, sans-serif;
+  --font-display: var(--font-condensed), var(--font-condensed-ext), "Arial Narrow", sans-serif;
+  --ease-flow: var(--flow);
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-padding-top: 24px; }
+  body { @apply bg-background font-sans text-foreground antialiased; font-size: 17px; line-height: 26px; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+  .on-canal { --ring: var(--ivory); }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]) { cursor: pointer; }
+}
+
+/* Type follows the height of the screen as well as its width, so a section fits in one view. */
+@utility text-d1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; font-size: clamp(2.75rem, min(13.4vw, 8.2svh), 6rem); line-height: 0.86; @variant lg { font-size: clamp(3.5rem, min(8vw, 16svh), 10.5rem); } }
+@utility text-d2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; font-size: clamp(2.25rem, min(11vw, 6.6svh), 4.5rem); line-height: 0.9; @variant lg { font-size: clamp(2.75rem, min(6vw, 11svh), 6.75rem); } }
+@utility text-d3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; font-size: clamp(1.75rem, 4.8svh, 2.25rem); line-height: 0.95; @variant lg { font-size: clamp(1.75rem, 5.6svh, 2.75rem); } }
+@utility text-d4 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.375rem, 3.5svh, 1.75rem); line-height: 1; }
+@utility text-lead { font-size: clamp(1.0625rem, 2.6svh, 1.1875rem); line-height: 1.47; }
+@utility text-small { font-size: 0.9375rem; line-height: 1.4; }
+
+/* A first section fills what the header leaves. Every other one fills the screen. */
+@utility screen-first { min-height: calc(min(100svh, 67.5rem) - var(--top)); }
+@utility screen { min-height: min(100svh, 67.5rem); }
+@utility section-y { padding-block: clamp(1.5rem, 6svh, 6rem); }
+@utility gutter { padding-inline: 16px; @variant md { padding-inline: 40px; } @variant lg { padding-inline: 64px; } }
+
+@layer components {
+  /* Letters and numbers cut out of the canal map. */
+  .cut {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 0.8;
+    padding: 0.03em 0.05em 0.09em 0;
+    margin-bottom: -0.13em;
+    color: transparent;
+    background-color: var(--canal);
+    background-image: url("/map/canals-white.svg");
+    background-size: var(--cut-size, 720px) auto;
+    background-position: var(--cut-x, 30%) var(--cut-y, 70%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    transition: background-position 1.6s var(--flow);
+  }
+  .cut-ivory { background-color: var(--ivory); background-image: url("/map/canals-blue.svg"); }
+  .cut-ink { background-color: var(--ink); background-image: url("/map/canals-gold.svg"); }
+  .group:hover .cut-flow, .cut-flow:hover { background-position: calc(var(--cut-x, 30%) + 9%) calc(var(--cut-y, 70%) - 7%); }
+
+  .page-enter { animation: page-enter 0.42s var(--flow); }
+}
+
+@keyframes page-enter { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
